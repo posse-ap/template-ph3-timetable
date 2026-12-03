@@ -1,2 +1,9 @@
-// 画面から使う型（Course・Day など）を置く場所。
-// W1 の型をここへ移すか、w01/timetable.ts から読み込んで export し直すかは自分で決める（PR の「判断の記録」に理由を書く）
+export type { Course, Day } from "./w01/timetable.ts";
+
+export const days = [
+  { value: 1, label: "月" },
+  { value: 2, label: "火" },
+  { value: 3, label: "水" },
+  { value: 4, label: "木" },
+  { value: 5, label: "金" },
+] as const;

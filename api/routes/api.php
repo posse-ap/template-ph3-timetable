@@ -1,12 +1,20 @@
 <?php
 
-use Illuminate\Http\Request;
+use App\Http\Controllers\Api\CourseController;
+use App\Http\Controllers\Api\EntryController;
+use App\Http\Controllers\Api\SessionController;
 use Illuminate\Support\Facades\Route;
 
-// ここに書いたルートは、URL の頭に /api が付く（/user なら /api/user）。
-// W5 から、画面（React）に JSON を返すルートをここに足していく。
+Route::post('/login', [SessionController::class, 'login'])->middleware('web');
+Route::get('/courses', [CourseController::class, 'index']);
+Route::get('/courses/{course}', [CourseController::class, 'show'])->whereNumber('course');
 
-// php artisan install:api が入れたルート。ログインの仕組み（Sanctum）と一緒に W9 で使う。今週は触らない
-Route::get('/user', function (Request $request) {
-    return $request->user();
-})->middleware('auth:sanctum');
+Route::middleware('auth:sanctum')->group(function () {
+    Route::get('/user', [SessionController::class, 'user']);
+    Route::post('/logout', [SessionController::class, 'logout']);
+    Route::get('/me/entries', [EntryController::class, 'index']);
+    Route::post('/me/entries', [EntryController::class, 'store']);
+    Route::delete('/me/entries/{entry}', [EntryController::class, 'destroy'])->whereNumber('entry');
+    Route::post('/courses', [CourseController::class, 'store']);
+    Route::patch('/courses/{course}', [CourseController::class, 'update'])->whereNumber('course');
+});
